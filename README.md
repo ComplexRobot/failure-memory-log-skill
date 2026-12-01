@@ -76,6 +76,7 @@ tail -n 20 /root/.hermes/memory/MISTAKES.md           # most recent
 
 The log is for errors in the agent's own reasoning.
 
+- Work judged correct that a test, review or correction later proved wrong
 - A wrong assumption stated as fact
 - A misread request or a skipped instruction
 - An invented path, flag, URL, API or citation

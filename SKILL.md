@@ -1,6 +1,6 @@
 ---
 name: failure-memory
-description: "Use when you make a reasoning mistake, start related work, or delegate a task. Keeps a one-line log of inference errors and their fixes."
+description: "Use when you make a reasoning mistake, start related work, delegate a task, or ship work that proves wrong. Keeps a one-line log of inference errors and their fixes."
 ---
 
 # Failure memory
@@ -13,6 +13,7 @@ Log file: `/root/.hermes/memory/MISTAKES.md`. Run `mkdir -p /root/.hermes/memory
 
 Mistakes that came from your own inference:
 
+- work you judged correct that a test, review or correction later proved wrong
 - an assumption stated as fact that turned out wrong
 - a misread request or a skipped instruction
 - an invented path, flag, URL, API or citation
