@@ -63,7 +63,7 @@ You don't have to do anything. The skill tells the agent when to act.
 
 A skill loads when the agent decides it matches. To make logging a habit in every session, add a line to your agent's memory such as:
 
-> Before related work and before delegating, check the failure-memory log. Log your own reasoning mistakes there.
+> Before every task and before delegating, I check the `failure-memory` log (/root/.hermes/memory/MISTAKES.md) for related past mistakes. When I make a reasoning mistake, I add it to the log.
 
 ### Check the log yourself
 
