@@ -45,7 +45,7 @@ git clone https://github.com/ComplexRobot/failure-memory-log-skill ~/.hermes/ski
 
 Start a new session and the skill is available as `failure-memory`.
 
-The log lives at `~/.hermes/memory/MISTAKES.md`.
+The log lives at `~/.hermes/memories/MISTAKES.md`.
 
 ## Use it
 
@@ -63,13 +63,13 @@ You don't have to do anything. The skill tells the agent when to act.
 
 A skill loads when the agent decides it matches. To make logging a habit in every session, add a line to your agent's memory such as:
 
-> Before every task and before delegating, I check the `failure-memory` log (~/.hermes/memory/MISTAKES.md) for related past mistakes. When I make a reasoning mistake, I add it to the log.
+> Before every task and before delegating, I check the `failure-memory` log (~/.hermes/memories/MISTAKES.md) for related past mistakes. When I make a reasoning mistake, I add it to the log.
 
 ### Check the log yourself
 
 ```bash
-grep '| open |' ~/.hermes/memory/MISTAKES.md    # unsolved mistakes
-tail -n 20 ~/.hermes/memory/MISTAKES.md         # most recent
+grep '| open |' ~/.hermes/memories/MISTAKES.md    # unsolved mistakes
+tail -n 20 ~/.hermes/memories/MISTAKES.md         # most recent
 ```
 
 ## What counts as a mistake

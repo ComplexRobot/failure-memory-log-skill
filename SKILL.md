@@ -7,7 +7,7 @@ description: "Use when you make a reasoning mistake, start related work, delegat
 
 One shared log of reasoning mistakes, one line each. Read it before related work. Add a line when you slip. Close the line when you learn the fix.
 
-Log file: `~/.hermes/memory/MISTAKES.md`. Run `mkdir -p ~/.hermes/memory` if the directory is missing. Appending creates the file.
+Log file: `~/.hermes/memories/MISTAKES.md`. Run `mkdir -p ~/.hermes/memories` if the directory is missing. Appending creates the file.
 
 ## What to log
 
@@ -45,9 +45,9 @@ Example:
 Look before you start, never read the whole file.
 
 ```bash
-grep -i '| open |' ~/.hermes/memory/MISTAKES.md
-grep -i -E 'keyword1|keyword2' ~/.hermes/memory/MISTAKES.md
-tail -n 30 ~/.hermes/memory/MISTAKES.md
+grep -i '| open |' ~/.hermes/memories/MISTAKES.md
+grep -i -E 'keyword1|keyword2' ~/.hermes/memories/MISTAKES.md
+tail -n 30 ~/.hermes/memories/MISTAKES.md
 ```
 
 If a line applies, say so in one sentence and apply its solution.
@@ -55,7 +55,7 @@ If a line applies, say so in one sentence and apply its solution.
 ## Logging a mistake
 
 1. Grep for the same mistake first. If a line already covers it, do not add another.
-2. Append with `echo '<line>' >> ~/.hermes/memory/MISTAKES.md`.
+2. Append with `echo '<line>' >> ~/.hermes/memories/MISTAKES.md`.
 3. Log it as `open` unless you already have the fix.
 
 A child only appends. It never edits or deletes a line, and it lists every line it added in its final summary.
@@ -80,7 +80,7 @@ Past mistakes relevant to this task (do not repeat them):
 <matching lines, or "none">
 
 Mistake log: if you make a reasoning mistake, append one line to
-~/.hermes/memory/MISTAKES.md with echo '<line>' >> that file.
+~/.hermes/memories/MISTAKES.md with echo '<line>' >> that file.
 Format: YYYY-MM-DD HH:mm TZ | sub | <model> / <effort> | open | what failed | why | none yet
 Model: copy it from the Model line of your own system prompt. Effort: <effort>.
 Grep the file for the same mistake first and skip it if present. Never edit or
