@@ -55,8 +55,10 @@ If a line applies, say so in one sentence and apply its solution.
 ## Logging a mistake
 
 1. Grep for the same mistake first. If a line already covers it, do not add another.
-2. Append with `echo '<line>' >> ~/.hermes/memories/MISTAKES.md`.
+2. Append with `echo '<line>' >> ~/.hermes/memories/MISTAKES.md`. Do not use `printf '\n...'`: a leading newline leaves a blank line in the log. Run `tail -n 3` afterwards to confirm one clean line landed.
 3. Log it as `open` unless you already have the fix.
+
+When the user invokes this skill with no other request, audit the session: log any slips not yet logged, check the session's lines against the format (time from `date`, model, effort), and remove stray blank lines and duplicates.
 
 A child only appends. It never edits or deletes a line, and it lists every line it added in its final summary.
 
@@ -87,5 +89,7 @@ Grep the file for the same mistake first and skip it if present. Never edit or
 delete existing lines. List any line you added in your final summary.
 ```
 
-3. Fill in effort from `delegation.reasoning_effort` in `~/.hermes/config.yaml`, or from the call if it sets one. Do not fill in the model. Config values can differ from what actually runs, so the child reads its own model from its system prompt.
-4. When the child returns, compare the model on each line it added with `model` in `~/.hermes/cache/delegation/live/<delegation_id>/manifest.json` and correct any mismatch. The manifest has no effort field, so effort stays as passed. Then read the lines it reports, close the ones you can now fix and remove duplicates.
+   When the child's whole reply must be a fixed receipt or schema (a reviewer that returns one verdict line), drop the last sentence of the block and tell the child not to mention the log in its reply. You find its lines with `tail` after it returns.
+
+3. Fill in effort from `delegation.reasoning_effort` in `~/.hermes/config.yaml`, or from the call if it sets one. A model route with its own effort (`delegate_task` `option`) counts as the call setting one: use the route's effort. Do not fill in the model. Config values can differ from what actually runs, so the child reads its own model from its system prompt.
+4. When the child returns, compare the model on each line it added with `model` in `~/.hermes/cache/delegation/live/<delegation_id>/manifest.json` and correct any mismatch. The manifest has no effort field, so effort stays as passed. Also correct the second field to `sub` when the child wrote its own id there. Then read the lines it reports, close the ones you can now fix and remove duplicates.

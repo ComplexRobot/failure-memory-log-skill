@@ -56,8 +56,9 @@ You don't have to do anything. The skill tells the agent when to act.
 | Starts related work | Searches the log for open lines and keyword matches, then applies any fix it finds |
 | Makes a reasoning mistake | Checks the log for the same mistake, then appends one line |
 | Finds a fix | Edits that line in place, from `open` to `resolved` |
-| Delegates a task | Greps the log, puts the relevant lines in the child's context, and tells the child how to log |
-| A child finishes | Checks the child's model against the delegation manifest, closes fixable lines and merges duplicates |
+| Delegates a task | Greps the log, puts the relevant lines in the child's context, and tells the child how to log. If the child must return a fixed reply (such as a one-line verdict), the child is told not to mention the log and the parent reads its lines with `tail` |
+| A child finishes | Checks the child's model against the delegation manifest, fixes the `main`/`sub` field if the child wrote its own id, closes fixable lines and merges duplicates |
+| You invoke the skill with no other request | Audits the session: logs slips not yet logged, checks lines against the format, and removes blank lines and duplicates |
 
 ### Make it automatic
 
@@ -87,7 +88,8 @@ Timeouts, flaky services, cancelled commands and intentional test failures stay 
 
 ## Good to know
 
-- **Effort is not verified.** A delegation manifest records the child's model but not its effort. The effort field is the value the parent passed in.
+- **Effort is not verified.** A delegation manifest records the child's model but not its effort. The effort field is the value the parent passed in. When a delegation uses a model route with its own effort, that route's effort is the one logged.
+- **Appending carefully.** Agents append with `echo`, not `printf '\n...'`, because a leading newline leaves a blank line. They run `tail -n 3` afterwards to confirm one clean line landed.
 - **Only the main agent edits.** Children append and never change existing lines. This keeps parallel subagents from overwriting each other.
 - **Plain text.** Open the file, fix a line, delete one. The skill doesn't care.
 
